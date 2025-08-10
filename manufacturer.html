@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manufacturer Dashboard - MedTrack Pro</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/manufacturer.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-industry"></i>
+                    <span>Manufacturer Portal</span>
+                </div>
+                <div class="user-info">
+                    <span id="welcomeUser">Welcome, Manufacturer</span>
+                    <button onclick="logout()" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <nav class="sidebar">
+                <ul class="nav-menu">
+                    <li><a href="#" onclick="showSection('dashboard')" class="active">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a></li>
+                    <li><a href="#" onclick="showSection('add-medicine')">
+                        <i class="fas fa-plus-circle"></i> Add Medicine
+                    </a></li>
+                    <li><a href="#" onclick="showSection('view-production')">
+                        <i class="fas fa-list-alt"></i> View Production
+                    </a></li>
+                    <li><a href="#" onclick="showSection('distribute')">
+                        <i class="fas fa-truck"></i> Distribute Medicines
+                    </a></li>
+                    <li><a href="#" onclick="showSection('track-orders')">
+                        <i class="fas fa-search"></i> Track Orders
+                    </a></li>
+                    <li><a href="#" onclick="showSection('distribution-logs')">
+                        <i class="fas fa-clipboard-list"></i> Distribution Logs
+                    </a></li>
+                    <li><a href="#" onclick="showSection('raw-materials')">
+                        <i class="fas fa-exclamation-triangle"></i> Raw Material Alerts
+                    </a></li>
+                    <li><a href="#" onclick="showSection('admin')">
+                        <i class="fas fa-user-shield"></i> Admin Only
+                    </a></li>
+                </ul>
+            </nav>
+
+            <main class="main-panel">
+                <!-- Dashboard Section -->
+                <div id="dashboard" class="content-section active">
+                    <h2>Manufacturer Dashboard</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-pills"></i>
+                            <div class="stat-info">
+                                <h3 id="totalMedicines">0</h3>
+                                <p>Total Medicines</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-truck-loading"></i>
+                            <div class="stat-info">
+                                <h3 id="totalDistributed">0</h3>
+                                <p>Distributed Today</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-clock"></i>
+                            <div class="stat-info">
+                                <h3 id="pendingOrders">0</h3>
+                                <p>Pending Orders</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <div class="stat-info">
+                                <h3 id="lowStock">0</h3>
+                                <p>Low Raw Materials</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="recent-activity">
+                        <h3>Recent Activity</h3>
+                        <div id="activityFeed" class="activity-feed">
+                            <!-- Activities will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Medicine Section -->
+                <div id="add-medicine" class="content-section">
+                    <h2>Add New Medicine</h2>
+                    <form id="addMedicineForm" class="medicine-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="medicineName">Medicine Name *</label>
+                                <input type="text" id="medicineName" name="medicineName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="medicineType">Medicine Type *</label>
+                                <select id="medicineType" name="medicineType" required>
+                                    <option value="">Select Type</option>
+                                    <option value="tablet">Tablet</option>
+                                    <option value="syrup">Syrup</option>
+                                    <option value="injection">Injection</option>
+                                    <option value="capsule">Capsule</option>
+                                    <option value="cream">Cream</option>
+                                    <option value="drops">Drops</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="composition">Composition/Formula</label>
+                                <input type="text" id="composition" name="composition">
+                            </div>
+                            <div class="form-group">
+                                <label for="batchNumber">Batch Number *</label>
+                                <input type="text" id="batchNumber" name="batchNumber" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="productionDate">Production Date *</label>
+                                <input type="date" id="productionDate" name="productionDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="expiryDate">Expiry Date *</label>
+                                <input type="date" id="expiryDate" name="expiryDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="unitPrice">Unit Price *</label>
+                                <input type="number" id="unitPrice" name="unitPrice" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="shelfLife">Shelf Life (months)</label>
+                                <input type="number" id="shelfLife" name="shelfLife">
+                            </div>
+                            <div class="form-group">
+                                <label for="packagingType">Packaging Type</label>
+                                <input type="text" id="packagingType" name="packagingType">
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="safetyInstructions">Safety Instructions</label>
+                                <textarea id="safetyInstructions" name="safetyInstructions" rows="3"></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-plus"></i> Add Medicine
+                        </button>
+                    </form>
+                </div>
+
+                <!-- View Production Section -->
+                <div id="view-production" class="content-section">
+                    <h2>View Production</h2>
+                    <div class="table-controls">
+                        <div class="search-filter">
+                            <input type="text" id="productionSearch" placeholder="Search medicines...">
+                            <select id="typeFilter">
+                                <option value="">All Types</option>
+                                <option value="tablet">Tablet</option>
+                                <option value="syrup">Syrup</option>
+                                <option value="injection">Injection</option>
+                                <option value="capsule">Capsule</option>
+                                <option value="cream">Cream</option>
+                                <option value="drops">Drops</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table id="productionTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Medicine Name</th>
+                                    <th>Type</th>
+                                    <th>Batch No</th>
+                                    <th>Production Date</th>
+                                    <th>Expiry Date</th>
+                                    <th>Unit Price</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productionTableBody">
+                                <!-- Data will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Other sections will be similar with appropriate content -->
+                <div id="distribute" class="content-section">
+                    <h2>Distribute Medicines</h2>
+                    <form id="distributeForm" class="distribute-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="selectMedicine">Select Medicine</label>
+                                <select id="selectMedicine" name="selectMedicine" required>
+                                    <option value="">Choose Medicine</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="quantity">Quantity</label>
+                                <input type="number" id="quantity" name="quantity" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="purchaserId">Purchaser ID</label>
+                                <input type="text" id="purchaserId" name="purchaserId" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="trackingId">Tracking ID</label>
+                                <input type="text" id="trackingId" name="trackingId" placeholder="Auto-generated if empty">
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-truck"></i> Distribute Medicine
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Other sections continue... -->
+                <div id="track-orders" class="content-section">
+                    <h2>Track Orders</h2>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Purchaser ID</th>
+                                    <th>Medicine</th>
+                                    <th>Quantity</th>
+                                    <th>Order Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody">
+                                <!-- Orders data -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="distribution-logs" class="content-section">
+                    <h2>Distribution Logs</h2>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Medicine</th>
+                                    <th>Batch No</th>
+                                    <th>Quantity</th>
+                                    <th>Purchaser ID</th>
+                                    <th>Tracking ID</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="distributionLogsBody">
+                                <!-- Distribution logs -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="raw-materials" class="content-section">
+                    <h2>Raw Material Alerts</h2>
+                    <div id="rawMaterialAlerts" class="alerts-container">
+                        <!-- Alerts will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div id="admin" class="content-section">
+                    <h2>Admin Access</h2>
+                    <div id="adminLogin" class="admin-login">
+                        <form id="adminLoginForm">
+                            <div class="form-group">
+                                <label for="adminUsername">Admin Username</label>
+                                <input type="text" id="adminUsername" name="adminUsername" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="adminPassword">Admin Password</label>
+                                <input type="password" id="adminPassword" name="adminPassword" required>
+                            </div>
+                            <button type="submit" class="submit-btn">Access Admin Panel</button>
+                        </form>
+                    </div>
+                    <div id="adminPanel" class="admin-panel" style="display: none;">
+                        <h3>Admin Dashboard</h3>
+                        <div class="admin-stats">
+                            <div class="stat-card">
+                                <h4>Total Manufacturers</h4>
+                                <span id="totalManufacturers">1</span>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Total Medicines</h4>
+                                <span id="adminTotalMedicines">0</span>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Total Distributions</h4>
+                                <span id="adminTotalDistributions">0</span>
+                            </div>
+                        </div>
+                        <div class="admin-logs">
+                            <h4>Activity Logs</h4>
+                            <div id="adminActivityLogs" class="activity-logs">
+                                <!-- Admin activity logs -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/manufacturer.js"></script>
+</body>
+</html>

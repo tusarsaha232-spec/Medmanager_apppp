@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Details - MedTrack Pro</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .medicine-details-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .medicine-header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .medicine-header h1 {
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+        
+        .medicine-header .type-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .medicine-content {
+            padding: 2rem;
+        }
+        
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .detail-section {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 4px solid #4f46e5;
+        }
+        
+        .detail-section h3 {
+            color: #1f2937;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .detail-section h3 i {
+            color: #4f46e5;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            color: #6b7280;
+            font-weight: 500;
+        }
+        
+        .detail-value {
+            color: #1f2937;
+            font-weight: 600;
+        }
+        
+        .detail-value.price {
+            color: #10b981;
+            font-size: 1.25rem;
+        }
+        
+        .detail-value.expiry {
+            color: #ef4444;
+        }
+        
+        .detail-value.batch {
+            font-family: 'Courier New', monospace;
+            background: #e5e7eb;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+        
+        .description-section {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .description-section h3 {
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        
+        .safety-instructions {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .safety-instructions h4 {
+            color: #dc2626;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .actions-section {
+            border-top: 1px solid #e5e7eb;
+            padding-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        .action-btn {
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .action-btn.primary {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+        }
+        
+        .action-btn.secondary {
+            background: #f3f4f6;
+            color: #4b5563;
+            border: 1px solid #d1d5db;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            
+            .details-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .actions-section {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="medicine-details-container">
+        <div class="medicine-header">
+            <h1 id="medicineName">Loading...</h1>
+            <span class="type-badge" id="medicineType">-</span>
+        </div>
+        
+        <div class="medicine-content">
+            <div class="details-grid">
+                <div class="detail-section">
+                    <h3><i class="fas fa-info-circle"></i> Basic Information</h3>
+                    <div class="detail-item">
+                        <span class="detail-label">Medicine Name:</span>
+                        <span class="detail-value" id="detailName">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Type:</span>
+                        <span class="detail-value" id="detailType">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Composition:</span>
+                        <span class="detail-value" id="detailComposition">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Packaging:</span>
+                        <span class="detail-value" id="detailPackaging">-</span>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h3><i class="fas fa-calendar-alt"></i> Dates & Pricing</h3>
+                    <div class="detail-item">
+                        <span class="detail-label">Unit Price:</span>
+                        <span class="detail-value price" id="detailPrice">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Production Date:</span>
+                        <span class="detail-value" id="detailProductionDate">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Expiry Date:</span>
+                        <span class="detail-value expiry" id="detailExpiryDate">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Shelf Life:</span>
+                        <span class="detail-value" id="detailShelfLife">-</span>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h3><i class="fas fa-industry"></i> Manufacturing Info</h3>
+                    <div class="detail-item">
+                        <span class="detail-label">Batch Number:</span>
+                        <span class="detail-value batch" id="detailBatchNumber">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Manufacturer:</span>
+                        <span class="detail-value" id="detailManufacturer">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Added By:</span>
+                        <span class="detail-value" id="detailAddedBy">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Added Date:</span>
+                        <span class="detail-value" id="detailAddedDate">-</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="description-section">
+                <h3><i class="fas fa-file-alt"></i> Description</h3>
+                <p id="medicineDescription">No description available.</p>
+                
+                <div class="safety-instructions" id="safetySection" style="display: none;">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Safety Instructions</h4>
+                    <p id="safetyInstructions"></p>
+                </div>
+            </div>
+            
+            <div class="actions-section">
+                <a href="#" class="action-btn secondary" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i> Go Back
+                </a>
+                <a href="index.html" class="action-btn primary" target="_blank">
+                    <i class="fas fa-home"></i> Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadMedicineDetails();
+        });
+        
+        function loadMedicineDetails() {
+            // Get medicine ID from URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const medicineId = urlParams.get('id');
+            
+            if (!medicineId) {
+                showError('No medicine ID provided');
+                return;
+            }
+            
+            // Load medicine data from localStorage
+            const medicinePages = JSON.parse(localStorage.getItem('medicinePages') || '{}');
+            const medicine = medicinePages[medicineId];
+            
+            if (!medicine) {
+                // Try to find in manufacturer or purchaser medicines
+                const manufacturerMedicines = JSON.parse(localStorage.getItem('manufacturerMedicines') || '[]');
+                const purchaserMedicines = JSON.parse(localStorage.getItem('purchaserMedicines') || '[]');
+                
+                const allMedicines = [...manufacturerMedicines, ...purchaserMedicines];
+                const foundMedicine = allMedicines.find(m => m.id === medicineId);
+                
+                if (foundMedicine) {
+                    displayMedicineDetails(foundMedicine);
+                } else {
+                    showError('Medicine not found');
+                }
+                return;
+            }
+            
+            displayMedicineDetails(medicine);
+        }
+        
+        function displayMedicineDetails(medicine) {
+            // Update page title
+            document.title = `${medicine.name} - Medicine Details`;
+            
+            // Update header
+            document.getElementById('medicineName').textContent = medicine.name;
+            document.getElementById('medicineType').textContent = medicine.type || 'Unknown';
+            
+            // Update basic information
+            document.getElementById('detailName').textContent = medicine.name;
+            document.getElementById('detailType').textContent = medicine.type || 'Not specified';
+            document.getElementById('detailComposition').textContent = medicine.composition || 'Not specified';
+            document.getElementById('detailPackaging').textContent = medicine.packagingType || 'Not specified';
+            
+            // Update dates and pricing
+            document.getElementById('detailPrice').textContent = medicine.unitPrice ? `$${medicine.unitPrice.toFixed(2)}` : (medicine.price ? `$${medicine.price.toFixed(2)}` : 'Not specified');
+            document.getElementById('detailProductionDate').textContent = medicine.productionDate ? new Date(medicine.productionDate).toLocaleDateString() : (medicine.manufactureDate ? new Date(medicine.manufactureDate).toLocaleDateString() : 'Not specified');
+            document.getElementById('detailExpiryDate').textContent = medicine.expiryDate ? new Date(medicine.expiryDate).toLocaleDateString() : 'Not specified';
+            document.getElementById('detailShelfLife').textContent = medicine.shelfLife ? `${medicine.shelfLife} months` : 'Not specified';
+            
+            // Update manufacturing info
+            document.getElementById('detailBatchNumber').textContent = medicine.batchNumber || 'Not specified';
+            document.getElementById('detailManufacturer').textContent = medicine.manufacturer || 'Not specified';
+            document.getElementById('detailAddedBy').textContent = medicine.addedBy || medicine.manufacturerId || 'Unknown';
+            document.getElementById('detailAddedDate').textContent = medicine.createdAt ? new Date(medicine.createdAt).toLocaleDateString() : (medicine.addedAt ? new Date(medicine.addedAt).toLocaleDateString() : 'Not specified');
+            
+            // Update description
+            const description = medicine.description || medicine.safetyInstructions || 'No description available for this medicine.';
+            document.getElementById('medicineDescription').textContent = description;
+            
+            // Show safety instructions if available
+            if (medicine.safetyInstructions && medicine.safetyInstructions !== medicine.description) {
+                document.getElementById('safetySection').style.display = 'block';
+                document.getElementById('safetyInstructions').textContent = medicine.safetyInstructions;
+            }
+            
+            // Add stock information if available
+            if (medicine.stockCount !== undefined) {
+                const basicInfoSection = document.querySelector('.detail-section');
+                const stockItem = document.createElement('div');
+                stockItem.className = 'detail-item';
+                stockItem.innerHTML = `
+                    <span class="detail-label">Stock Count:</span>
+                    <span class="detail-value">${medicine.stockCount} units</span>
+                `;
+                basicInfoSection.appendChild(stockItem);
+            }
+        }
+        
+        function showError(message) {
+            document.getElementById('medicineName').textContent = 'Error';
+            document.getElementById('medicineType').textContent = message;
+            
+            const content = document.querySelector('.medicine-content');
+            content.innerHTML = `
+                <div style="text-align: center; padding: 3rem;">
+                    <i class="fas fa-exclamation-circle" style="font-size: 4rem; color: #ef4444; margin-bottom: 1rem;"></i>
+                    <h3 style="color: #1f2937; margin-bottom: 1rem;">${message}</h3>
+                    <p style="color: #6b7280; margin-bottom: 2rem;">The requested medicine details could not be found or loaded.</p>
+                    <a href="index.html" class="action-btn primary">
+                        <i class="fas fa-home"></i> Go to Home
+                    </a>
+                </div>
+            `;
+        }
+        
+        function goBack() {
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>

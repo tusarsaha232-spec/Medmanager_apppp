@@ -1,0 +1,602 @@
+/* Purchaser Specific Styles */
+
+/* Auth Styles */
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 2rem;
+}
+
+.auth-wrapper {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 600px;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.auth-header h2 {
+    color: #1f2937;
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+}
+
+.auth-toggle {
+    display: flex;
+    background: #f3f4f6;
+    border-radius: 8px;
+    padding: 0.25rem;
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: none;
+    background: transparent;
+    border-radius: 6px;
+    font-weight: 600;
+    color: #6b7280;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.auth-tab.active {
+    background: #4f46e5;
+    color: white;
+    box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2);
+}
+
+.auth-form {
+    display: none;
+}
+
+.auth-form.active {
+    display: block;
+}
+
+.auth-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: white;
+    border: none;
+    padding: 1rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.auth-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+}
+
+/* Dashboard Header for Purchaser */
+.dashboard-header .logo i {
+    color: #059669;
+}
+
+/* Purchaser Stats Cards */
+.stats-grid .stat-card:nth-child(1) i {
+    color: #4f46e5;
+}
+
+.stats-grid .stat-card:nth-child(2) i {
+    color: #f59e0b;
+}
+
+.stats-grid .stat-card:nth-child(3) i {
+    color: #ef4444;
+}
+
+.stats-grid .stat-card:nth-child(4) i {
+    color: #10b981;
+}
+
+/* Medicine Table Enhancements */
+.medicines-table .medicine-name {
+    color: #4f46e5;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.medicines-table .medicine-name:hover {
+    color: #7c3aed;
+    text-decoration: underline;
+}
+
+.medicines-table .stock-count {
+    font-weight: 600;
+}
+
+.medicines-table .stock-count.low {
+    color: #ef4444;
+}
+
+.medicines-table .stock-count.medium {
+    color: #f59e0b;
+}
+
+.medicines-table .stock-count.high {
+    color: #10b981;
+}
+
+.medicines-table .price {
+    font-weight: 600;
+    color: #059669;
+}
+
+.medicines-table .expiry-date {
+    font-size: 0.875rem;
+}
+
+.medicines-table .expiry-date.expiring {
+    color: #ef4444;
+    font-weight: 600;
+}
+
+.medicines-table .expiry-date.warning {
+    color: #f59e0b;
+    font-weight: 600;
+}
+
+/* Stock Action Buttons */
+.stock-actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.stock-input {
+    width: 60px;
+    padding: 0.25rem;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.stock-btn {
+    padding: 0.25rem 0.5rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.stock-btn.add {
+    background: #10b981;
+    color: white;
+}
+
+.stock-btn.reduce {
+    background: #ef4444;
+    color: white;
+}
+
+.stock-btn:hover {
+    opacity: 0.8;
+}
+
+/* Alert Sections */
+.alert-sections {
+    display: grid;
+    gap: 2rem;
+}
+
+.expiry-section,
+.low-stock-section {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.expiry-section h3 {
+    color: #f59e0b;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.low-stock-section h3 {
+    color: #ef4444;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.alert-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.alert-item {
+    background: #f9fafb;
+    border-left: 4px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1rem;
+    transition: all 0.3s ease;
+}
+
+.alert-item:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.alert-item.expiry {
+    border-left-color: #f59e0b;
+    background: #fffbeb;
+}
+
+.alert-item.low-stock {
+    border-left-color: #ef4444;
+    background: #fef2f2;
+}
+
+.alert-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.alert-item-name {
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.alert-item-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.alert-item-badge.expiry {
+    background: #fed7aa;
+    color: #92400e;
+}
+
+.alert-item-badge.low-stock {
+    background: #fecaca;
+    color: #991b1b;
+}
+
+.alert-item-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+    color: #6b7280;
+    font-size: 0.875rem;
+}
+
+.alert-item-detail span {
+    font-weight: 600;
+    color: #374151;
+}
+
+/* SMS Alert Section */
+.sms-alert-section {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.sms-alert-section h3 {
+    color: #4f46e5;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.alert-btn {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.alert-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+}
+
+.sms-status {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.sms-status.success {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #d1fae5;
+}
+
+.sms-status.sending {
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #dbeafe;
+}
+
+/* Admin Panel Enhancements */
+.admin-tabs {
+    display: flex;
+    background: #f3f4f6;
+    border-radius: 8px;
+    padding: 0.25rem;
+    margin-bottom: 2rem;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: none;
+    background: transparent;
+    border-radius: 6px;
+    font-weight: 600;
+    color: #6b7280;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+    background: #4f46e5;
+    color: white;
+    box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2);
+}
+
+.admin-tab-content {
+    display: none;
+}
+
+.admin-tab-content.active {
+    display: block;
+}
+
+.admin-users-table .user-role {
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.admin-users-table .user-role.admin {
+    background: #fecaca;
+    color: #991b1b;
+}
+
+.admin-users-table .user-role.manager {
+    background: #fed7aa;
+    color: #92400e;
+}
+
+.admin-users-table .user-role.employee {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.control-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.control-btn {
+    background: white;
+    border: 2px solid #e5e7eb;
+    padding: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+.control-btn:hover {
+    border-color: #4f46e5;
+    color: #4f46e5;
+    transform: translateY(-2px);
+}
+
+.audit-logs {
+    max-height: 400px;
+    overflow-y: auto;
+    background: #f9fafb;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.audit-entry {
+    background: white;
+    border-radius: 6px;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    border-left: 3px solid #e5e7eb;
+    font-size: 0.875rem;
+}
+
+.audit-entry.login {
+    border-left-color: #10b981;
+}
+
+.audit-entry.medicine-add {
+    border-left-color: #3b82f6;
+}
+
+.audit-entry.stock-update {
+    border-left-color: #f59e0b;
+}
+
+.audit-entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.audit-entry-action {
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.audit-entry-time {
+    color: #6b7280;
+    font-size: 0.75rem;
+}
+
+.audit-entry-details {
+    color: #4b5563;
+}
+
+.audit-entry-user {
+    color: #4f46e5;
+    font-weight: 500;
+}
+
+/* Quick Alerts Dashboard */
+.quick-alerts {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.quick-alerts h3 {
+    margin-bottom: 1.5rem;
+    color: #1f2937;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.alerts-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.quick-alert-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: #f9fafb;
+    border-radius: 8px;
+    border-left: 4px solid #e5e7eb;
+}
+
+.quick-alert-item.warning {
+    border-left-color: #f59e0b;
+    background: #fffbeb;
+}
+
+.quick-alert-item.error {
+    border-left-color: #ef4444;
+    background: #fef2f2;
+}
+
+.quick-alert-item.info {
+    border-left-color: #3b82f6;
+    background: #eff6ff;
+}
+
+.quick-alert-icon {
+    font-size: 1.25rem;
+    color: #6b7280;
+}
+
+.quick-alert-icon.warning {
+    color: #f59e0b;
+}
+
+.quick-alert-icon.error {
+    color: #ef4444;
+}
+
+.quick-alert-icon.info {
+    color: #3b82f6;
+}
+
+.quick-alert-content {
+    flex: 1;
+}
+
+.quick-alert-title {
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 0.25rem;
+}
+
+.quick-alert-message {
+    color: #6b7280;
+    font-size: 0.875rem;
+}
+
+/* Responsive Adjustments for Purchaser */
+@media (max-width: 768px) {
+    .auth-wrapper {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+    
+    .alert-sections {
+        grid-template-columns: 1fr;
+    }
+    
+    .alert-item-details {
+        grid-template-columns: 1fr;
+    }
+    
+    .stock-actions {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+    
+    .admin-tabs {
+        flex-direction: column;
+    }
+    
+    .control-buttons {
+        grid-template-columns: 1fr;
+    }
+}

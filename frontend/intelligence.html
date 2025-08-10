@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligence Panel - MedTrack Pro</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/intelligence.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-background">
+        <div class="bubble bubble-1"></div>
+        <div class="bubble bubble-2"></div>
+        <div class="bubble bubble-3"></div>
+        <div class="bubble bubble-4"></div>
+        <div class="bubble bubble-5"></div>
+        <div class="bubble bubble-6"></div>
+        <div class="bubble bubble-7"></div>
+        <div class="bubble bubble-8"></div>
+    </div>
+
+    <div class="auth-container" id="authContainer">
+        <!-- Login/Signup Forms -->
+        <div class="auth-wrapper">
+            <div class="auth-header">
+                <h2>Intelligence Panel</h2>
+                <div class="auth-toggle">
+                    <button id="loginTab" class="auth-tab active" onclick="showLogin()">Login</button>
+                    <button id="signupTab" class="auth-tab" onclick="showSignup()">Sign Up</button>
+                </div>
+            </div>
+
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form active">
+                <form id="intelligenceLoginForm">
+                    <div class="form-group">
+                        <label for="loginUsername">Username</label>
+                        <input type="text" id="loginUsername" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" name="password" required>
+                    </div>
+                    <button type="submit" class="auth-btn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signupForm" class="auth-form">
+                <form id="intelligenceSignupForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" name="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phoneNumber">Phone Number</label>
+                            <input type="tel" id="phoneNumber" name="phoneNumber" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="emergencyContact">Emergency Contact</label>
+                            <input type="tel" id="emergencyContact" name="emergencyContact" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bloodGroup">Blood Group</label>
+                            <select id="bloodGroup" name="bloodGroup" required>
+                                <option value="">Select Blood Group</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="medicalConditions">Medical Conditions</label>
+                            <textarea id="medicalConditions" name="medicalConditions" rows="2" placeholder="Diabetes, Hypertension, etc."></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="signupPassword">Password</label>
+                            <input type="password" id="signupPassword" name="password" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="auth-btn">
+                        <i class="fas fa-user-plus"></i> Sign Up
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Back Button -->
+        <button class="back-btn" onclick="goBack()">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </button>
+    </div>
+
+    <div class="dashboard-container" id="dashboardContainer" style="display: none;">
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>Intelligence Panel</span>
+                </div>
+                <div class="user-info">
+                    <span id="welcomeUser">Welcome, User</span>
+                    <button onclick="logout()" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <nav class="sidebar">
+                <ul class="nav-menu">
+                    <li><a href="#" onclick="showSection('dashboard')" class="active">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a></li>
+                    <li><a href="#" onclick="showSection('emergency')">
+                        <i class="fas fa-ambulance"></i> Emergency Services
+                    </a></li>
+                    <li><a href="#" onclick="showSection('health-records')">
+                        <i class="fas fa-folder-medical"></i> Health Records
+                    </a></li>
+                    <li><a href="#" onclick="showSection('ai-assistant')">
+                        <i class="fas fa-robot"></i> AI Health Assistant
+                    </a></li>
+                    <li><a href="#" onclick="showSection('tracking')">
+                        <i class="fas fa-map-marker-alt"></i> Real-time Tracking
+                    </a></li>
+                </ul>
+            </nav>
+
+            <main class="main-panel">
+                <!-- Dashboard Section -->
+                <div id="dashboard" class="content-section active">
+                    <div class="section-header">
+                        <h2>Intelligence Dashboard</h2>
+                        <button class="back-btn" onclick="goBack()">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card emergency">
+                            <i class="fas fa-heartbeat"></i>
+                            <div class="stat-info">
+                                <h3 id="emergencyCount">0</h3>
+                                <p>Emergency Contacts</p>
+                            </div>
+                        </div>
+                        <div class="stat-card records">
+                            <i class="fas fa-file-medical"></i>
+                            <div class="stat-info">
+                                <h3 id="recordsCount">0</h3>
+                                <p>Health Records</p>
+                            </div>
+                        </div>
+                        <div class="stat-card tracking">
+                            <i class="fas fa-truck-medical"></i>
+                            <div class="stat-info">
+                                <h3 id="trackingCount">0</h3>
+                                <p>Active Deliveries</p>
+                            </div>
+                        </div>
+                        <div class="stat-card ai">
+                            <i class="fas fa-brain"></i>
+                            <div class="stat-info">
+                                <h3 id="aiInteractions">0</h3>
+                                <p>AI Consultations</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <h3>Quick Actions</h3>
+                        <div class="action-buttons">
+                            <button class="action-btn emergency" onclick="triggerSOS()">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Emergency SOS</span>
+                            </button>
+                            <button class="action-btn health" onclick="showSection('ai-assistant')">
+                                <i class="fas fa-stethoscope"></i>
+                                <span>Health Check</span>
+                            </button>
+                            <button class="action-btn records" onclick="showSection('health-records')">
+                                <i class="fas fa-upload"></i>
+                                <span>Upload Record</span>
+                            </button>
+                            <button class="action-btn tracking" onclick="showSection('tracking')">
+                                <i class="fas fa-map"></i>
+                                <span>Track Delivery</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergency Services Section -->
+                <div id="emergency" class="content-section">
+                    <div class="section-header">
+                        <h2>Emergency Services</h2>
+                        <button class="back-btn" onclick="showSection('dashboard')">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                    </div>
+
+                    <div class="emergency-panel">
+                        <div class="sos-section">
+                            <h3>Emergency SOS</h3>
+                            <button id="sosButton" class="sos-btn" onclick="triggerSOS()">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>EMERGENCY SOS</span>
+                            </button>
+                            <p class="sos-info">Click to send your location to nearby hospitals and emergency services</p>
+                        </div>
+
+                        <div class="emergency-contacts">
+                            <h3>Emergency Contacts</h3>
+                            <div id="emergencyContactsList" class="contacts-list">
+                                <!-- Emergency contacts will be populated here -->
+                            </div>
+                        </div>
+
+                        <div class="location-services">
+                            <h3>Location Services</h3>
+                            <button class="location-btn" onclick="getCurrentLocation()">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Get Current Location</span>
+                            </button>
+                            <div id="locationDisplay" class="location-display"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Health Records Section -->
+                <div id="health-records" class="content-section">
+                    <div class="section-header">
+                        <h2>Health Records Locker</h2>
+                        <button class="back-btn" onclick="showSection('dashboard')">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                    </div>
+
+                    <div class="records-panel">
+                        <div class="upload-section">
+                            <h3>Upload New Record</h3>
+                            <form id="uploadRecordForm" class="upload-form">
+                                <div class="form-group">
+                                    <label for="recordType">Record Type</label>
+                                    <select id="recordType" name="recordType" required>
+                                        <option value="">Select Type</option>
+                                        <option value="prescription">Prescription</option>
+                                        <option value="report">Medical Report</option>
+                                        <option value="history">Medical History</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="recordName">Document Name</label>
+                                    <input type="text" id="recordName" name="recordName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="recordFile">Upload File</label>
+                                    <input type="file" id="recordFile" name="recordFile" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                                </div>
+                                <button type="submit" class="upload-btn">
+                                    <i class="fas fa-upload"></i> Upload Record
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="records-list">
+                            <h3>Your Health Records</h3>
+                            <div id="healthRecordsList" class="records-grid">
+                                <!-- Health records will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Assistant Section -->
+                <div id="ai-assistant" class="content-section">
+                    <div class="section-header">
+                        <h2>AI Health Assistant</h2>
+                        <button class="back-btn" onclick="showSection('dashboard')">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                    </div>
+
+                    <div class="ai-panel">
+                        <div class="chat-container">
+                            <div id="chatMessages" class="chat-messages">
+                                <div class="ai-message">
+                                    <div class="message-avatar">
+                                        <i class="fas fa-robot"></i>
+                                    </div>
+                                    <div class="message-content">
+                                        <p>Hello! I'm your AI Health Assistant. How can I help you today?</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chat-input">
+                                <input type="text" id="chatInput" placeholder="Ask me about your health, symptoms, or medications...">
+                                <button onclick="sendMessage()" class="send-btn">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="health-tips">
+                            <h3>Daily Health Tips</h3>
+                            <div id="healthTips" class="tips-list">
+                                <!-- Health tips will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Real-time Tracking Section -->
+                <div id="tracking" class="content-section">
+                    <div class="section-header">
+                        <h2>Real-time Tracking</h2>
+                        <button class="back-btn" onclick="showSection('dashboard')">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                    </div>
+
+                    <div class="tracking-panel">
+                        <div class="active-deliveries">
+                            <h3>Active Deliveries</h3>
+                            <div id="activeDeliveries" class="deliveries-list">
+                                <!-- Active deliveries will be populated here -->
+                            </div>
+                        </div>
+
+                        <div class="tracking-map">
+                            <h3>Live Tracking Map</h3>
+                            <div id="trackingMap" class="map-container">
+                                <div class="map-placeholder">
+                                    <i class="fas fa-map"></i>
+                                    <p>Interactive tracking map</p>
+                                    <small>Real-time delivery and ambulance tracking</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- SOS Confirmation Modal -->
+    <div class="modal" id="sosModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Emergency SOS Confirmation</h3>
+                <button class="close-btn" onclick="closeSosModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="sos-confirmation">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h4>Are you sure you want to trigger Emergency SOS?</h4>
+                    <p>This will immediately send your location and medical information to nearby hospitals and emergency services.</p>
+                    <div class="countdown" id="sosCountdown">
+                        <span>Auto-trigger in: <strong id="countdownTimer">10</strong> seconds</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="cancelSOS()">Cancel</button>
+                <button class="confirm-btn" onclick="confirmSOS()">
+                    <i class="fas fa-ambulance"></i> Confirm Emergency
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/intelligence.js"></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Portal - MedTrack Pro</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/customer.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="customer-container">
+        <header class="customer-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-search-location"></i>
+                    <span>Medicine Finder</span>
+                </div>
+                <nav class="quick-nav">
+                    <a href="index.html" target="_blank">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <a href="#" onclick="showHistory()">
+                        <i class="fas fa-history"></i> Search History
+                    </a>
+                    <a href="#" onclick="showHelp()">
+                        <i class="fas fa-question-circle"></i> Help
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="customer-main">
+            <div class="search-section">
+                <h1>Find Your Medicine</h1>
+                <p class="search-subtitle">Search for medicines across all registered shops in your area</p>
+                
+                <div class="search-container">
+                    <div class="search-input-wrapper">
+                        <i class="fas fa-pills search-icon"></i>
+                        <input 
+                            type="text" 
+                            id="medicineSearchInput" 
+                            placeholder="Enter exact medicine name (case sensitive)" 
+                            class="medicine-search-input"
+                        >
+                        <button id="searchBtn" class="search-btn" onclick="searchMedicine()">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                    <div class="search-suggestions" id="searchSuggestions"></div>
+                </div>
+
+                <div class="search-filters">
+                    <select id="locationFilter" class="filter-select">
+                        <option value="">All Locations</option>
+                        <option value="5km">Within 5km</option>
+                        <option value="10km">Within 10km</option>
+                        <option value="25km">Within 25km</option>
+                    </select>
+                    <select id="sortBy" class="filter-select">
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="stock-high">Stock: High to Low</option>
+                        <option value="discount-high">Discount: High to Low</option>
+                        <option value="distance-low">Distance: Nearest First</option>
+                    </select>
+                    <div class="filter-options">
+                        <label class="filter-checkbox">
+                            <input type="checkbox" id="inStockOnly"> In Stock Only
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" id="discountedOnly"> Discounted Only
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" id="openNowOnly"> Open Now
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="search-results" id="searchResults">
+                <div class="no-results" id="noResults" style="display: none;">
+                    <i class="fas fa-search"></i>
+                    <h3>No Results Found</h3>
+                    <p>Try searching with the exact medicine name or check spelling.</p>
+                    <div class="suggestions">
+                        <h4>Suggestions:</h4>
+                        <ul id="suggestionsList"></ul>
+                    </div>
+                </div>
+
+                <div class="results-container" id="resultsContainer">
+                    <!-- Search results will be populated here -->
+                </div>
+            </div>
+
+            <!-- Map Section -->
+            <div class="map-section" id="mapSection" style="display: none;">
+                <h3>Shop Locations</h3>
+                <div id="mapContainer" class="map-container">
+                    <!-- Map will be embedded here -->
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <p>Interactive map showing shop locations</p>
+                        <small>Map integration ready for Google Maps or OpenStreetMap</small>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Booking Modal -->
+        <div class="modal" id="bookingModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Book Medicine</h3>
+                    <button class="close-btn" onclick="closeBookingModal()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form id="bookingForm">
+                    <div class="modal-body">
+                        <div class="booking-info" id="bookingInfo">
+                            <!-- Booking details will be populated -->
+                        </div>
+                        <div class="form-group">
+                            <label for="customerName">Your Name</label>
+                            <input type="text" id="customerName" name="customerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerPhone">Mobile Number</label>
+                            <input type="tel" id="customerPhone" name="customerPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="requiredQuantity">Quantity Required</label>
+                            <input type="number" id="requiredQuantity" name="requiredQuantity" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pickupTime">Preferred Pickup Time</label>
+                            <select id="pickupTime" name="pickupTime" required>
+                                <option value="">Select Time</option>
+                                <option value="morning">Morning (9 AM - 12 PM)</option>
+                                <option value="afternoon">Afternoon (12 PM - 5 PM)</option>
+                                <option value="evening">Evening (5 PM - 8 PM)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="specialRequests">Special Requests (Optional)</label>
+                            <textarea id="specialRequests" name="specialRequests" rows="3"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="cancel-btn" onclick="closeBookingModal()">Cancel</button>
+                        <button type="submit" class="book-btn">
+                            <i class="fas fa-calendar-check"></i> Book Now
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Search History Modal -->
+        <div class="modal" id="historyModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Search History</h3>
+                    <button class="close-btn" onclick="closeHistoryModal()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div id="searchHistoryList" class="history-list">
+                        <!-- Search history will be populated -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Help Modal -->
+        <div class="modal" id="helpModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>How to Use Medicine Finder</h3>
+                    <button class="close-btn" onclick="closeHelpModal()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="help-content">
+                        <div class="help-section">
+                            <h4><i class="fas fa-search"></i> Searching for Medicines</h4>
+                            <ul>
+                                <li>Enter the exact medicine name in the search box</li>
+                                <li>Medicine names are case-sensitive</li>
+                                <li>Use the auto-suggestions that appear while typing</li>
+                                <li>Apply filters to narrow down results</li>
+                            </ul>
+                        </div>
+                        <div class="help-section">
+                            <h4><i class="fas fa-store"></i> Understanding Results</h4>
+                            <ul>
+                                <li>Each card shows a different shop with the medicine</li>
+                                <li>Compare prices, stock levels, and discounts</li>
+                                <li>Check the "Last updated" time for data freshness</li>
+                                <li>Look for "Verified Shop" badges for reliable stores</li>
+                            </ul>
+                        </div>
+                        <div class="help-section">
+                            <h4><i class="fas fa-calendar-check"></i> Booking Medicines</h4>
+                            <ul>
+                                <li>Click "Book Now" on any shop card</li>
+                                <li>Fill in your details and requirements</li>
+                                <li>The shop will receive your booking request</li>
+                                <li>They will contact you to confirm availability</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/customer.js"></script>
+</body>
+</html>

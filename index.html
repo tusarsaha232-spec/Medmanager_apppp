@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedTrack Pro - Medical Stock Management System</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="landing-container">
+        <header class="main-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <h1>MedTrack Pro</h1>
+                </div>
+                <nav class="main-nav">
+                    <a href="#about">About</a>
+                    <a href="#features">Features</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="hero-section">
+                <h2>Complete Medical Stock Management Solution</h2>
+                <p>Choose your role to access the appropriate dashboard</p>
+            </div>
+
+            <div class="role-panels">
+                <div class="panel manufacturer-panel" onclick="openPanel('manufacturer')">
+                    <div class="panel-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <h3>🏭 Manufacturer</h3>
+                    <p>Manage production, track batches, and distribute medicines to purchasers</p>
+                    <ul>
+                        <li>Production Management</li>
+                        <li>Batch Tracking</li>
+                        <li>Distribution Logs</li>
+                        <li>Raw Material Alerts</li>
+                    </ul>
+                    <button class="panel-btn">Access Dashboard</button>
+                </div>
+
+                <div class="panel purchaser-panel" onclick="openPanel('purchaser')">
+                    <div class="panel-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3>🛒 Purchaser</h3>
+                    <p>Manage inventory, track expiry dates, and serve customers efficiently</p>
+                    <ul>
+                        <li>Stock Management</li>
+                        <li>Expiry Tracking</li>
+                        <li>Sales Analytics</li>
+                        <li>Customer Service</li>
+                    </ul>
+                    <button class="panel-btn">Access Dashboard</button>
+                </div>
+
+                <div class="panel customer-panel" onclick="openPanel('customer')">
+                    <div class="panel-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>👤 Customer</h3>
+                    <p>Search medicines, check availability, and find the best prices nearby</p>
+                    <ul>
+                        <li>Medicine Search</li>
+                        <li>Price Comparison</li>
+                        <li>Shop Locator</li>
+                        <li>Stock Availability</li>
+                    </ul>
+                    <button class="panel-btn">Start Search</button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <p>&copy; 2025 MedTrack Pro. All rights reserved. | Healthcare Stock Management System</p>
+        </footer>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

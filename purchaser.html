@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchaser Dashboard - MedTrack Pro</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/purchaser.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="auth-container" id="authContainer">
+        <!-- Login/Signup Forms -->
+        <div class="auth-wrapper">
+            <div class="auth-header">
+                <h2>Purchaser Portal</h2>
+                <div class="auth-toggle">
+                    <button id="loginTab" class="auth-tab active" onclick="showLogin()">Login</button>
+                    <button id="signupTab" class="auth-tab" onclick="showSignup()">Sign Up</button>
+                </div>
+            </div>
+
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form active">
+                <form id="purchaserLoginForm">
+                    <div class="form-group">
+                        <label for="loginUsername">Username</label>
+                        <input type="text" id="loginUsername" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" name="password" required>
+                    </div>
+                    <button type="submit" class="auth-btn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signupForm" class="auth-form">
+                <form id="purchaserSignupForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" name="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phoneNumber">Phone Number</label>
+                            <input type="tel" id="phoneNumber" name="phoneNumber" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="employeeId">Employee ID</label>
+                            <input type="text" id="employeeId" name="employeeId" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="country">Country</label>
+                            <input type="text" id="country" name="country" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="state">State</label>
+                            <input type="text" id="state" name="state" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="signupPassword">Password</label>
+                            <input type="password" id="signupPassword" name="password" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="auth-btn">
+                        <i class="fas fa-user-plus"></i> Sign Up
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-container" id="dashboardContainer" style="display: none;">
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-store"></i>
+                    <span>Purchaser Portal</span>
+                </div>
+                <div class="user-info">
+                    <span id="welcomeUser">Welcome, User</span>
+                    <button onclick="logout()" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <nav class="sidebar">
+                <ul class="nav-menu">
+                    <li><a href="#" onclick="showSection('dashboard')" class="active">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a></li>
+                    <li><a href="#" onclick="showSection('available-medicines')">
+                        <i class="fas fa-pills"></i> Available Medicines
+                    </a></li>
+                    <li><a href="#" onclick="showSection('list-medicine')">
+                        <i class="fas fa-plus-circle"></i> List New Medicine
+                    </a></li>
+                    <li><a href="#" onclick="showSection('expiry-low-stock')">
+                        <i class="fas fa-exclamation-triangle"></i> Expiry & Low Stock
+                    </a></li>
+                    <li><a href="#" onclick="showSection('admin-only')">
+                        <i class="fas fa-user-shield"></i> Admin Only
+                    </a></li>
+                </ul>
+            </nav>
+
+            <main class="main-panel">
+                <!-- Dashboard Section -->
+                <div id="dashboard" class="content-section active">
+                    <h2>Purchaser Dashboard</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-pills"></i>
+                            <div class="stat-info">
+                                <h3 id="totalMedicinesCount">0</h3>
+                                <p>Total Medicines</p>
+                            </div>
+                        </div>
+                        <div class="stat-card expiry-warning">
+                            <i class="fas fa-calendar-times"></i>
+                            <div class="stat-info">
+                                <h3 id="expiringCount">0</h3>
+                                <p>Expiring Soon</p>
+                            </div>
+                        </div>
+                        <div class="stat-card low-stock">
+                            <i class="fas fa-box-open"></i>
+                            <div class="stat-info">
+                                <h3 id="lowStockCount">0</h3>
+                                <p>Low Stock</p>
+                            </div>
+                        </div>
+                        <div class="stat-card sales">
+                            <i class="fas fa-chart-line"></i>
+                            <div class="stat-info">
+                                <h3 id="todaySales">0</h3>
+                                <p>Today's Sales</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="quick-alerts">
+                        <h3>Quick Alerts</h3>
+                        <div id="dashboardAlerts" class="alerts-list">
+                            <!-- Alerts will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Available Medicines Section -->
+                <div id="available-medicines" class="content-section">
+                    <h2>Available Medicines</h2>
+                    <div class="table-controls">
+                        <input type="text" id="medicineSearch" placeholder="Search medicines...">
+                        <select id="medicineTypeFilter">
+                            <option value="">All Types</option>
+                            <option value="tablet">Tablet</option>
+                            <option value="syrup">Syrup</option>
+                            <option value="injection">Injection</option>
+                            <option value="capsule">Capsule</option>
+                            <option value="cream">Cream</option>
+                        </select>
+                    </div>
+                    <div class="table-container">
+                        <table id="medicinesTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Medicine Name</th>
+                                    <th>Type</th>
+                                    <th>Price</th>
+                                    <th>Stock Count</th>
+                                    <th>Expiry Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="medicinesTableBody">
+                                <!-- Medicines will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- List New Medicine Section -->
+                <div id="list-medicine" class="content-section">
+                    <h2>List New Medicine</h2>
+                    <form id="listMedicineForm" class="medicine-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="newMedicineName">Medicine Name</label>
+                                <input type="text" id="newMedicineName" name="medicineName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newMedicineType">Type</label>
+                                <select id="newMedicineType" name="medicineType" required>
+                                    <option value="">Select Type</option>
+                                    <option value="tablet">Tablet</option>
+                                    <option value="syrup">Syrup</option>
+                                    <option value="injection">Injection</option>
+                                    <option value="capsule">Capsule</option>
+                                    <option value="cream">Cream</option>
+                                    <option value="drops">Drops</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="newMedicineExpiry">Expiry Date</label>
+                                <input type="date" id="newMedicineExpiry" name="expiryDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newMedicineManufacture">Manufacture Date</label>
+                                <input type="date" id="newMedicineManufacture" name="manufactureDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newMedicinePrice">Price</label>
+                                <input type="number" id="newMedicinePrice" name="price" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newMedicineStock">Stock Count</label>
+                                <input type="number" id="newMedicineStock" name="stockCount" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="newMedicineDescription">Description</label>
+                                <textarea id="newMedicineDescription" name="description" rows="3"></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-plus"></i> List Medicine
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Expiry & Low Stock Section -->
+                <div id="expiry-low-stock" class="content-section">
+                    <h2>Expiry & Low Stock Medicines</h2>
+                    <div class="alert-sections">
+                        <div class="expiry-section">
+                            <h3>Medicines Expiring Soon (Within 14 Days)</h3>
+                            <div id="expiringMedicines" class="alert-list">
+                                <!-- Expiring medicines will be populated -->
+                            </div>
+                        </div>
+                        <div class="low-stock-section">
+                            <h3>Low Stock Medicines (Stock < 10)</h3>
+                            <div id="lowStockMedicines" class="alert-list">
+                                <!-- Low stock medicines will be populated -->
+                            </div>
+                        </div>
+                        <div class="sms-alert-section">
+                            <h3>SMS Alert System</h3>
+                            <button id="sendAlertsBtn" class="alert-btn" onclick="sendSMSAlerts()">
+                                <i class="fas fa-sms"></i> Send SMS Alerts
+                            </button>
+                            <div id="smsStatus" class="sms-status"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Only Section -->
+                <div id="admin-only" class="content-section">
+                    <h2>Admin Access</h2>
+                    <div id="adminLogin" class="admin-login">
+                        <form id="adminLoginForm">
+                            <div class="form-group">
+                                <label for="adminUser">Admin Username</label>
+                                <input type="text" id="adminUser" name="adminUser" placeholder="admin" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="adminPass">Admin Password</label>
+                                <input type="password" id="adminPass" name="adminPass" placeholder="admin123" required>
+                            </div>
+                            <button type="submit" class="auth-btn">Access Admin Panel</button>
+                        </form>
+                    </div>
+                    <div id="adminPanel" class="admin-panel" style="display: none;">
+                        <h3>Admin Dashboard</h3>
+                        <div class="admin-tabs">
+                            <button class="tab-btn active" onclick="showAdminTab('users')">Users</button>
+                            <button class="tab-btn" onclick="showAdminTab('audit')">Audit Logs</button>
+                            <button class="tab-btn" onclick="showAdminTab('controls')">Controls</button>
+                        </div>
+                        
+                        <div id="admin-users" class="admin-tab-content active">
+                            <h4>Registered Users</h4>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Username</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Role</th>
+                                        <th>Last Login</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminUsersTable">
+                                    <!-- User data will be populated -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div id="admin-audit" class="admin-tab-content">
+                            <h4>Audit Logs</h4>
+                            <div id="auditLogs" class="audit-logs">
+                                <!-- Audit logs will be populated -->
+                            </div>
+                        </div>
+                        
+                        <div id="admin-controls" class="admin-tab-content">
+                            <h4>Admin Controls</h4>
+                            <div class="control-buttons">
+                                <button class="control-btn" onclick="exportData()">
+                                    <i class="fas fa-download"></i> Export Data
+                                </button>
+                                <button class="control-btn" onclick="clearLogs()">
+                                    <i class="fas fa-trash"></i> Clear Logs
+                                </button>
+                                <button class="control-btn" onclick="systemBackup()">
+                                    <i class="fas fa-backup"></i> System Backup
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/purchaser.js"></script>
+</body>
+</html>

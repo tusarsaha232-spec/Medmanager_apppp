@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedTrack Pro - Complete Medical Stock Management System</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-background">
+        <div class="bubble bubble-1"></div>
+        <div class="bubble bubble-2"></div>
+        <div class="bubble bubble-3"></div>
+        <div class="bubble bubble-4"></div>
+        <div class="bubble bubble-5"></div>
+        <div class="bubble bubble-6"></div>
+        <div class="bubble bubble-7"></div>
+        <div class="bubble bubble-8"></div>
+    </div>
+
+    <div class="landing-container">
+        <header class="main-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <h1>MedTrack Pro</h1>
+                </div>
+                <nav class="main-nav">
+                    <a href="#about">About</a>
+                    <a href="#features">Features</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="hero-section">
+                <h2>Complete Medical Stock Management Solution</h2>
+                <p>Choose your role to access the appropriate dashboard</p>
+            </div>
+
+            <div class="role-panels">
+                <div class="panel manufacturer-panel" onclick="openPanel('manufacturer')">
+                    <div class="panel-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <h3>🏭 Manufacturer</h3>
+                    <p>Manage production, track batches, and distribute medicines to purchasers</p>
+                    <ul>
+                        <li>Production Management</li>
+                        <li>Batch Tracking</li>
+                        <li>Distribution Logs</li>
+                        <li>Raw Material Alerts</li>
+                        <li>QR Code Generation</li>
+                    </ul>
+                    <button class="panel-btn">Access Dashboard</button>
+                </div>
+
+                <div class="panel purchaser-panel" onclick="openPanel('purchaser')">
+                    <div class="panel-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3>🛒 Purchaser</h3>
+                    <p>Manage inventory, track expiry dates, and serve customers efficiently</p>
+                    <ul>
+                        <li>Stock Management</li>
+                        <li>Expiry Tracking</li>
+                        <li>Sales Analytics</li>
+                        <li>Customer Service</li>
+                        <li>Business Graphs</li>
+                    </ul>
+                    <button class="panel-btn">Access Dashboard</button>
+                </div>
+
+                <div class="panel customer-panel" onclick="openPanel('customer')">
+                    <div class="panel-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>👤 Customer</h3>
+                    <p>Search medicines, check availability, and find the best prices nearby</p>
+                    <ul>
+                        <li>Medicine Search</li>
+                        <li>Price Comparison</li>
+                        <li>Shop Locator</li>
+                        <li>Stock Availability</li>
+                        <li>QR Code Scanner</li>
+                    </ul>
+                    <button class="panel-btn">Start Search</button>
+                </div>
+
+                <div class="panel intelligence-panel" onclick="openPanel('intelligence')">
+                    <div class="panel-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>🧠 Intelligence</h3>
+                    <p>Emergency services, health records, and AI-powered medical assistance</p>
+                    <ul>
+                        <li>Emergency SOS</li>
+                        <li>Health Records</li>
+                        <li>AI Health Assistant</li>
+                        <li>Real-time Tracking</li>
+                        <li>Secure Document Storage</li>
+                    </ul>
+                    <button class="panel-btn">Access Intelligence</button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <p>&copy; 2025 MedTrack Pro. All rights reserved. | Healthcare Stock Management System</p>
+        </footer>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

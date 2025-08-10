@@ -1,0 +1,356 @@
+/* Manufacturer Specific Styles */
+.manufacturer-panel .panel-icon i {
+    color: #7c3aed;
+}
+
+.manufacturer-panel:hover {
+    border-left: 4px solid #7c3aed;
+}
+
+/* Dashboard Specific */
+.dashboard-header .logo i {
+    color: #7c3aed;
+}
+
+.manufacturer-dashboard .stat-card:nth-child(1) i {
+    color: #7c3aed;
+}
+
+.manufacturer-dashboard .stat-card:nth-child(2) i {
+    color: #059669;
+}
+
+.manufacturer-dashboard .stat-card:nth-child(3) i {
+    color: #dc2626;
+}
+
+.manufacturer-dashboard .stat-card:nth-child(4) i {
+    color: #d97706;
+}
+
+/* Activity Feed */
+.activity-feed {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.activity-item {
+    background: white;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid #7c3aed;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.activity-item .activity-header {
+    display: flex;
+    justify-content: between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.activity-item .activity-type {
+    font-weight: 600;
+    color: #7c3aed;
+}
+
+.activity-item .activity-time {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+.activity-item .activity-details {
+    color: #4b5563;
+    font-size: 0.9rem;
+}
+
+/* Medicine Form Enhancements */
+.medicine-form {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.medicine-form h3 {
+    margin-bottom: 1.5rem;
+    color: #1f2937;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.medicine-form h3 i {
+    color: #7c3aed;
+}
+
+/* Distribution Form */
+.distribute-form {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.distribute-form .tracking-info {
+    background: #f3f4f6;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+}
+
+.distribute-form .tracking-info h4 {
+    color: #374151;
+    margin-bottom: 0.5rem;
+}
+
+.distribute-form .tracking-info p {
+    color: #6b7280;
+    margin: 0;
+}
+
+/* Raw Material Alerts */
+.alerts-container {
+    display: grid;
+    gap: 1rem;
+}
+
+.raw-material-alert {
+    background: white;
+    border-left: 4px solid #f59e0b;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.raw-material-alert.critical {
+    border-left-color: #ef4444;
+}
+
+.raw-material-alert.low {
+    border-left-color: #f59e0b;
+}
+
+.raw-material-alert .alert-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.raw-material-alert .alert-title {
+    font-weight: 600;
+    color: #1f2937;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.raw-material-alert .alert-level {
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.raw-material-alert .alert-level.critical {
+    background: #fecaca;
+    color: #991b1b;
+}
+
+.raw-material-alert .alert-level.low {
+    background: #fed7aa;
+    color: #92400e;
+}
+
+.raw-material-alert .alert-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.raw-material-alert .alert-stat {
+    text-align: center;
+    padding: 0.75rem;
+    background: #f9fafb;
+    border-radius: 6px;
+}
+
+.raw-material-alert .alert-stat-value {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 0.25rem;
+}
+
+.raw-material-alert .alert-stat-label {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+/* Admin Panel Styles */
+.admin-login {
+    max-width: 400px;
+    margin: 2rem auto;
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.admin-login h3 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #1f2937;
+}
+
+.admin-panel {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.admin-stats .stat-card {
+    text-align: center;
+    padding: 1.5rem;
+    background: #f9fafb;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+}
+
+.admin-stats .stat-card h4 {
+    color: #6b7280;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.admin-stats .stat-card span {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.admin-logs {
+    background: #f9fafb;
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+.admin-logs h4 {
+    margin-bottom: 1rem;
+    color: #1f2937;
+}
+
+.activity-logs {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.log-entry {
+    background: white;
+    border-radius: 6px;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    border-left: 3px solid #e5e7eb;
+    font-size: 0.875rem;
+}
+
+.log-entry.medicine-add {
+    border-left-color: #10b981;
+}
+
+.log-entry.medicine-edit {
+    border-left-color: #3b82f6;
+}
+
+.log-entry.distribution {
+    border-left-color: #7c3aed;
+}
+
+.log-entry .log-header {
+    display: flex;
+    justify-content: between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.log-entry .log-action {
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.log-entry .log-time {
+    color: #6b7280;
+    font-size: 0.75rem;
+}
+
+.log-entry .log-details {
+    color: #4b5563;
+}
+
+.log-entry .log-user {
+    color: #7c3aed;
+    font-weight: 500;
+}
+
+/* Orders Table Enhancements */
+.orders-table .status {
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.orders-table .status.pending {
+    background: #fed7aa;
+    color: #92400e;
+}
+
+.orders-table .status.shipped {
+    background: #cffafe;
+    color: #0c4a6e;
+}
+
+.orders-table .status.delivered {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+/* Distribution Logs Table */
+.distribution-logs-table .tracking-id {
+    font-family: 'Courier New', monospace;
+    background: #f3f4f6;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+}
+
+/* Responsive Adjustments for Manufacturer */
+@media (max-width: 768px) {
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .raw-material-alert .alert-details {
+        grid-template-columns: 1fr;
+    }
+    
+    .activity-item .activity-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}
